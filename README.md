@@ -19,6 +19,11 @@ Administrators can configure thresholds, risk levels, SLA timers and enforcement
 
 More information on [Compliance Hub](./COMPLIANCE_HUB.md) 
 
+## Credit Guardrails (Proposed)
+Credit Guardrails gives organizations budgets, alerts, and an approval-driven top-up process for Copilot Studio agent Copilot Credit consumption. Administrators assign per-agent credit budgets; scheduled sync snapshots consumption and detects unmonitored agents; threshold alerts notify owners via Teams adaptive cards; and top-up requests route through tiered approvals with automated environment allocation via the Power Platform API where an API exists. Enforcement (stopping an agent's usage) remains exclusively with the Power Platform admin center.
+
+More information on [Credit Guardrails](./CREDIT_GUARDRAILS.md)
+
 ## Agent Insights Hub (Preview)
 Agent Insights Hub is a comprehensive analytics and monitoring dashboard for Microsoft Copilot Studio agents. It aggregates telemetry from Azure Application Insights, and Conversation Transcripts to provide visibility into agent performance, conversation metrics, topic and tool analytics, error tracking, and credit consumption — all from a single unified interface. The dashboard includes KPI cards with trend indicators, time-series charts, transcript analysis with CSAT scores, and flexible filtering by agent, date range, channel, and data mode. It supports on-demand syncs up to 365 days of historical data, scheduled daily syncs, and Excel export for offline reporting.
 
