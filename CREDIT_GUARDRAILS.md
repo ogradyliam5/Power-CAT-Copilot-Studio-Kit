@@ -1,97 +1,91 @@
-# Credit Guardrails
+# Credit Guardrails (Proposed add-on)
 
-**Credit Guardrails** gives organizations budgets, alerts, and an approval-driven top-up process for Copilot Studio agent **Copilot Credit** consumption. It complements [Agent Inventory](./AGENT_INVENTORY.md) / [Agent Insights Hub](./AGENT_INSIGHTS_HUB.md) (which collect consumption data) and [Compliance Hub](./COMPLIANCE_HUB.md) / [PowerShield](./POWER_SHIELD.md) (which govern configuration and connector access) by governing **spend**.
+> **Status:** Proposal / in development — not yet part of a kit release. Tracked in the Credit Guardrails feature-request issue. Design plans: [`docs/plans/CREDIT_GUARDRAILS_IMPLEMENTATION_PLAN.md`](docs/plans/CREDIT_GUARDRAILS_IMPLEMENTATION_PLAN.md) (feature spec) and [`docs/plans/CREDIT_GUARDRAILS_AGENT_EXECUTION_PLAN.md`](docs/plans/CREDIT_GUARDRAILS_AGENT_EXECUTION_PLAN.md) (execution runbook).
 
-> [!IMPORTANT]
-> **Enforcement stays with the Power Platform admin center.** The only mechanism that stops an agent's credit usage is PPAC **Stop usage** (Manage → Licensing → Copilot Studio → Manage Agents). Credit Guardrails observes consumption, alerts owners, routes approvals, and automates allocation changes **where an API exists** — it never stops an agent itself.
+**Credit Guardrails** gives every Copilot Studio agent a build/test **Copilot Credit budget** with an early warning (default **80%**), a hard-stop mirror, and a **"request more credits with justification"** approval workflow — the request/approval loop Microsoft explicitly leaves to each organization: *"The Power Platform admin center doesn't have a GitHub Copilot harness-specific request process. Use your organization's existing access and approval process."* (MS Learn, *Manage costs for agents powered by the GitHub Copilot harness*.)
 
-## What it does
+**Pitch:** Compliance Hub for credits — budget thresholds plus PowerShield-style top-up requests, powered by the consumption data Agent Insights Hub already collects.
 
-- **Budgets** — assign each agent a credit budget per period (Agent Budget table), with owners and policies.
-- **Monitoring** — a scheduled **Consumption Sync** flow snapshots per-agent credit consumption (from the kit's Insights Hub data, with CSV fallback) and detects new, unmonitored agents.
-- **Alerts** — a **Threshold Watcher** flow sends Teams adaptive cards at 80% of budget and a confirm-stop card at 100% (the stop itself is a manual PPAC action).
-- **Top-up requests** — makers request additional credits from the warning card; requests are routed through **auto / standard / escalated** approval tiers per Budget Policy, using the Approvals connector with manager fallback via Office 365 Users.
-- **Fulfillment** — an **Allocation Executor** flow (feature-flagged **off** by default) applies approved environment-level allocations via the Power Platform API (`licensing/allocationsV2`, entitlement `MCSMessages`, api-version `2024-10-01`). Anything without an API — agent-level limits, or policy blocks such as `TenantPoolLockedByPolicy` — routes to a **ManualPpac** admin card with a deep link to PPAC.
-- **Hygiene** — an **Expiry And Digest** flow expires stale requests and sends admins a periodic digest.
+## Why
 
-## Components
+- Copilot Studio's **GitHub Copilot harness** bills **Copilot Credits for all work — build, test, preview, evals — regardless of M365 Copilot licensing**. Developer/trial environments start billing **1 September 2026**.
+- Native controls exist but are unassembled: per-agent monthly limits with a notification threshold and a **Stop usage** toggle (PPAC → Licensing → Copilot Studio → **Manage Agents**), environment credit allocations with a tenant-pool draw switch, agent statuses (*Within limit / Nearing limit / Over limit*), and a downloadable consumption report.
+- **There is no native request/approval loop.** Every organization must build one. Credit Guardrails is a reusable version, assembled from patterns the kit already ships (Compliance Hub thresholds/lifecycle, PowerShield request wizard → approve/reject → automated fulfillment, Agent Insights Hub consumption sync, Agent Inventory feed, Setup Wizard configuration).
 
-| Piece | Where |
+## Personas
+
+| Persona | What they get |
 |---|---|
-| Dataverse tables: Agent Budget, Credit Snapshot, Credit Request, Budget Policy, Budget Owner | Solution `CreditGuardrailsForCopilotAgentKit` (prefix `cgk`) |
-| Model-driven app "Credit Guardrails" (Budgets / Requests / Configuration areas) | Solution |
-| Six cloud flows (see enablement order below) | Solution |
-| Adaptive card payloads | [`CreditGuardrails/cards/`](./CreditGuardrails/cards/) |
-| Custom connector (Power Platform API licensing) | [`CreditGuardrails/connector/`](./CreditGuardrails/connector/) |
-| Deployment settings template | [`CreditGuardrails/config/deploymentSettings.template.json`](./CreditGuardrails/config/deploymentSettings.template.json) |
+| **Maker** | Budget visibility, threshold warnings, a top-up request card with justification, decision notifications |
+| **Budget owner / approver** | Approve/reject from a Teams card with burn history; small top-ups auto-approved by policy |
+| **Admin (PPAC)** | Default budget per new GitHub-harness agent; a single action card with a deep link when a manual PPAC change is needed |
+| **Finance / CoE** | Credits translated to currency, month-end forecast, full audit trail, monthly digest |
 
-> [!NOTE]
-> The Dataverse solution source (`CreditGuardrails/SolutionPackage/`) is added in the build's Stage 2. Schema details are specified in the design plan (v1 §5). *[CONFIRM] — v1 plan pending commit to `docs/plans/`.*
+## Architecture
 
-## Prerequisites
+Ships as an **add-on solution** (`CreditGuardrailsForCopilotAgentKit`, publisher prefix `cgk_`) in [`CreditGuardrails/`](CreditGuardrails/) — own tables, flows, and a model-driven app. It integrates with Agent Insights Hub consumption data when present and degrades gracefully (CSV import fallback) when absent.
 
-- Copilot Agent Kit main solution installed (Credit Guardrails reads agent and consumption data collected by the kit).
-- Microsoft Teams and Approvals available to budget owners and approvers.
-- For the Allocation Executor (optional, off by default): a Microsoft Entra app registration configured for the Power Platform API, an identity permitted to manage licensing and capacity (Power Platform Administrator / Global Administrator or equivalent), and an Azure Key Vault to back the `cgk_PPApiSecret` secret environment variable.
+### Dataverse tables (prefix `cgk_`)
 
-## Setup
+| Table | Purpose |
+|---|---|
+| `cgk_agentbudget` | One row per governed agent: agent/environment ids, harness type, monthly limit, alert threshold %, Stop-usage mirror, MTD credits, projected month-end, status (**WithinLimit / NearingLimit / OverLimit / Stopped / Unmonitored**), owner, cost center |
+| `cgk_creditsnapshot` | Time series — one row per agent per sync (date, MTD credits, source: InsightsHub / CsvImport / PowerPlatformApi, is-billed flag) |
+| `cgk_creditrequest` | The core ask — autonumber `CR-{SEQNUM:5}`; scope (AgentLimit / EnvironmentAllocation); current limit + requested increase; **required justification**; business impact (BlockedBuild / BlockedTest / ProductionRisk / Other); duration (ThisMonthOnly / Permanent); tier (AutoApprove / Standard / Escalated); status (Submitted / AutoApproved / PendingApproval / Approved / Rejected / Applied / Expired); full decision + application audit fields |
+| `cgk_budgetpolicy` | Single config row — org defaults (see policy defaults below) |
+| `cgk_budgetowner` | Approver routing: environment id → owner → escalation group / Teams channel |
 
-1. **Import the solution** (managed for production, unmanaged for dev).
-2. **Connection references** — create/bind connections for:
-   - Credit Guardrails - Dataverse
-   - Credit Guardrails - Teams
-   - Credit Guardrails - Approvals
-   - Credit Guardrails - Office 365 Users
-   - Credit Guardrails - SharePoint
-   - Credit Guardrails - HTTP with Microsoft Entra ID (Base Resource URL and Microsoft Entra ID resource URI: `https://api.powerplatform.com`)
-3. **Environment variables** (`cgk_`):
-   | Variable | Default | Notes |
-   |---|---|---|
-   | `cgk_ExecutorEnabled` | **No** | Leave off until the executor prerequisites are configured and tested |
-   | `cgk_PPApiSecret` | — | **Azure Key Vault-backed secret** environment variable; never a plain-text value |
-   
-   *[CONFIRM] Full list per v1 §5.6.*
-4. **Enable cloud flows child-first** (kit convention — Grandchild → Child → parent):
-   1. Credit Guardrails | Allocation Executor (Child) *(stays effectively disabled while `cgk_ExecutorEnabled` = No)*
-   2. Credit Guardrails | Threshold Watcher (Child)
-   3. Credit Guardrails | Request Intake (Child)
-   4. Credit Guardrails | Approval Router
-   5. Credit Guardrails | Expiry And Digest
-   6. Credit Guardrails | Consumption Sync
-5. **Assign security roles**:
-   | Role | Access |
-   |---|---|
-   | Credit Guardrails Administrator | Full access to all Credit Guardrails tables and configuration |
-   | Credit Guardrails Approver | Read budgets/snapshots; write request decisions |
-   | Credit Guardrails Maker | Read own budgets; create requests |
-6. **Create Budget Policies and Agent Budgets** in the Credit Guardrails app, then run Consumption Sync once to seed snapshots.
+### Cloud flows (enable child flows first, per kit convention)
 
-## Usage walkthroughs
+| Flow | Trigger | What it does |
+|---|---|---|
+| `Credit Guardrails - Consumption Sync` | Scheduled (hourly/daily) | Reads consumption from Agent Insights Hub tables when present (**[CONFIRM]** table/column names), falls back to the PPAC downloadable consumption report (CSV) from a configured SharePoint drop-folder; designed as a source switch so future API adapters are additive. Detects new GitHub-harness agents with no budget row → creates one with policy defaults (status `Unmonitored`) and posts the admin onboarding card. Updates MTD credits, projected month-end and status on every budget row. |
+| `Credit Guardrails - Threshold Watcher Child` | Budget row update | Crossed alert threshold (default 80%) → Teams Adaptive Card to the owner (MTD credits, limit, % used, currency equivalent, projected month-end, days remaining; **Request top-up** / **Acknowledge**). At 100%, the platform's **Stop usage** does the actual stopping — the flow marks status `Stopped`, notifies owner + budget owner, and offers a pre-filled request. |
+| `Credit Guardrails - Request Intake Child` | Card submit / app form | Validates, snapshots current limit + MTD, computes the tier from `cgk_budgetpolicy`, sets status. |
+| `Credit Guardrails - Approval Router` | Request created | **AutoApprove** tier → instant approval, logged. **Standard** → Power Automate Approvals to the environment's budget owner (fallback: requester's manager via Office 365 Users). **Escalated** → Approvals to the CoE/finance group with burn-history summary. 48h SLA reminder; full decision audit. |
+| `Credit Guardrails - Allocation Executor Child` | Approved request (gated by `cgk_ExecutorEnabled`, default **off**) | **EnvironmentAllocation → fully automated** via Power Platform API `PUT /licensing/allocationsV2?api-version=2024-10-01`, entitlement `MCSMessages` (read-before-write; respects the `TenantPool` enforcement rule; `TenantPoolLockedByPolicy` → manual path with an explanatory card). **AgentLimit → admin-assisted** (no public API today): action card to the admin Teams channel with the exact new limit and a PPAC deep link; **Mark applied** stamps the audit fields (method `ManualPpac`). Strategy-switch design so an eventual agent-limit API changes only one branch. Requester notified either way. |
+| `Credit Guardrails - Expiry And Digest` | Scheduled (daily + month-start) | Expires `ThisMonthOnly` raises (action card to re-lower in PPAC where manual); monthly CoE digest: top consumers, repeat requesters, stopped agents, approval SLA stats. |
 
-### Maker / agent owner
-1. You receive a Teams **threshold warning card** when your agent crosses 80% of budget.
-2. Choose **Request credit top-up**, fill in credits needed, urgency, and business justification.
-3. Track the request in the app (**My Requests**); you receive a **decision notification card** when it's decided.
+### Approval tiers (policy defaults, all env-var overridable)
 
-### Approver
-1. You receive an **approval request card** (tier decided by Budget Policy: auto / standard / escalated; manager fallback if no approver resolves).
-2. Approve or reject with an optional comment — the decision is written to the request's audit section.
+| Tier | Condition (requested increase) | Route |
+|---|---|---|
+| **AutoApprove** | ≤ 250 credits, once per agent per month | Approved instantly, logged |
+| **Standard** | ≤ 5,000 credits | Budget owner approval (manager fallback), 48h SLA |
+| **Escalated** | > 5,000 credits | CoE/finance group approval with burn history |
 
-### Administrator
-1. **Onboarding**: when Consumption Sync detects an unmonitored agent, you receive an **onboarding card** — create a budget or ignore.
-2. **Manual fulfillment**: when an approved request can't be automated (agent-level limit, or `TenantPoolLockedByPolicy`), you receive an **admin action card** with a PPAC deep link (Manage → Licensing → Copilot Studio → Manage Agents); complete the change in PPAC and press **Mark as completed**.
-3. **Enforcement**: at 100% of budget you receive a confirm-stop card — stopping usage is *your* action in PPAC, never the flow's.
+Other defaults: new GitHub-harness agents get a **500**-credit monthly limit; alert threshold **80%**; credit unit cost for currency display **$0.01 PAYG / $0.008 pack**.
 
-## Limitations
+### App surface
 
-- Enforcement (stopping usage) is manual-only by design — PPAC **Stop usage** is the sole enforcement point.
-- Agent-level credit limits have no public API; they always use the manual PPAC path (`ManualPpac`).
-- The Allocation Executor writes the **complete** environment allocation (PUT semantics) — concurrent manual PPAC edits between read and write can be overwritten.
-- Consumption data freshness is bounded by the upstream licensing API's reporting lag and the Consumption Sync schedule.
-- *[CONFIRM] Additional limitations per v1 §5.8.*
+Model-driven app **Credit Guardrails** — areas: *Budgets* (views by status, snapshot subgrid + request history), *Requests* (My requests / Pending my approval / All), *Configuration* (policy, budget owners). Dataverse charts/dashboard: credits by agent, burn trend, requests by status.
 
-## Related documentation
+### Adaptive Cards
 
-- [Component folder](./CreditGuardrails/README.md)
-- [Design and execution plans](./docs/plans/)
-- Microsoft Learn: *Manage Copilot credit allocations programmatically* (Power Platform API `licensing/allocationsV2`)
+Canonical payloads in [`CreditGuardrails/cards/`](CreditGuardrails/cards/): `threshold-warning`, `request-form`, `approval-request`, `decision-notification`, `admin-action-ppac`, `admin-onboard-agent`.
+
+### Custom connector
+
+[`CreditGuardrails/connector/`](CreditGuardrails/connector/) — typed actions `GetAvailability` and `PutAllocation` for the Power Platform API licensing endpoints (client-credentials auth against `https://api.powerplatform.com`).
+
+## Setup (summary)
+
+1. Import the solution (managed for production); recommended alongside the Copilot Agent Kit main solution.
+2. Populate connection references and environment variables from [`CreditGuardrails/config/deploymentSettings.template.json`](CreditGuardrails/config/deploymentSettings.template.json) — full variable table in the [component README](CreditGuardrails/README.md). `cgk_PPApiSecret` must be an **Azure Key Vault-backed secret environment variable**; never store secrets in the repo or deployment settings.
+3. Enable flows child-first: Threshold Watcher Child → Request Intake Child → Allocation Executor Child → Approval Router → Expiry And Digest → Consumption Sync.
+4. Assign security roles: **Credit Guardrails Administrator** (full), **Credit Guardrails Approver** (read budgets/snapshots, write decisions), **Credit Guardrails Maker** (read own budgets, create requests).
+5. Leave `cgk_ExecutorEnabled` **off** until the Entra app registration for the executor is configured and tested — the module is safe to install read-only.
+
+## Explicit non-goals / limitations
+
+- **Not an enforcement engine** — PPAC **Stop usage** is the only hard stop; this module observes, alerts, routes approvals, and automates what has an API.
+- **No per-user cost attribution** — billing is agent/environment level by design.
+- **No scraping of undocumented PPAC endpoints** — the agent-limit change path stays admin-assisted until Microsoft ships an API.
+
+## Source references
+
+- MS Learn: *Manage costs for agents powered by the GitHub Copilot harness*
+- MS Learn: *Overview of billing for agents powered by the GitHub Copilot harness*
+- MS Learn: *Tutorial — Manage Copilot Credits allocations programmatically* (`licensing/allocationsV2`, `MCSMessages`, `TenantPool`, `TenantPoolLockedByPolicy`, api-version `2024-10-01`)
+- MS Learn: *Power Platform inventory sample queries* (harness derived from `isCLIAgent` / `model` / `createdIn`)
+- MS Learn: *Manage Copilot Credits and capacity for Copilot Studio*
