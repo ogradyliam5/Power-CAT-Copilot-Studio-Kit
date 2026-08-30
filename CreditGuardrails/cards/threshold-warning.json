@@ -1,0 +1,68 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "style": "warning",
+      "bleed": true,
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "⚠️ Credit budget threshold reached",
+          "weight": "Bolder",
+          "size": "Large",
+          "wrap": true
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "The agent **${agentName}** has consumed **${percentUsed}%** of its credit budget for the period **${periodLabel}**.",
+      "wrap": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Agent", "value": "${agentName}" },
+        { "title": "Environment", "value": "${environmentName}" },
+        { "title": "Budget (credits)", "value": "${budgetCredits}" },
+        { "title": "Consumed (credits)", "value": "${consumedCredits}" },
+        { "title": "Remaining (credits)", "value": "${remainingCredits}" },
+        { "title": "Threshold", "value": "${thresholdPercent}%" },
+        { "title": "Snapshot taken", "value": "${snapshotTimestamp}" }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Enforcement (stopping usage) is only available in the Power Platform admin center. This notification does not change the agent's behavior.",
+      "isSubtle": true,
+      "wrap": true,
+      "size": "Small"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Request credit top-up",
+      "data": {
+        "action": "openRequestForm",
+        "agentBudgetId": "${agentBudgetId}"
+      }
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "View budget in Credit Guardrails",
+      "url": "${budgetRecordUrl}"
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Dismiss",
+      "data": {
+        "action": "dismissWarning",
+        "agentBudgetId": "${agentBudgetId}"
+      }
+    }
+  ]
+}

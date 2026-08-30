@@ -1,0 +1,75 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Request a credit top-up",
+      "weight": "Bolder",
+      "size": "Large",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Agent: **${agentName}** · Environment: **${environmentName}**",
+      "wrap": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Current budget (credits)", "value": "${budgetCredits}" },
+        { "title": "Consumed (credits)", "value": "${consumedCredits}" },
+        { "title": "Remaining (credits)", "value": "${remainingCredits}" }
+      ]
+    },
+    {
+      "type": "Input.Number",
+      "id": "requestedCredits",
+      "label": "Additional credits requested",
+      "isRequired": true,
+      "errorMessage": "Enter the number of additional credits you need.",
+      "min": 1,
+      "placeholder": "e.g. 5000"
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "urgency",
+      "label": "Urgency",
+      "isRequired": true,
+      "errorMessage": "Select an urgency.",
+      "choices": [
+        { "title": "Standard", "value": "standard" },
+        { "title": "Urgent — agent is business critical", "value": "urgent" }
+      ],
+      "value": "standard"
+    },
+    {
+      "type": "Input.Text",
+      "id": "businessJustification",
+      "label": "Business justification",
+      "isMultiline": true,
+      "isRequired": true,
+      "errorMessage": "A business justification is required.",
+      "placeholder": "Why does this agent need additional credits?"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Submit request",
+      "data": {
+        "action": "submitCreditRequest",
+        "agentBudgetId": "${agentBudgetId}"
+      }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Cancel",
+      "data": {
+        "action": "cancelCreditRequest",
+        "agentBudgetId": "${agentBudgetId}"
+      }
+    }
+  ]
+}

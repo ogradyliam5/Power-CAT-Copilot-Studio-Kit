@@ -1,0 +1,66 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "style": "attention",
+      "bleed": true,
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "🛡️ Admin action required in Power Platform admin center",
+          "weight": "Bolder",
+          "size": "Large",
+          "wrap": true
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "An approved credit request for agent **${agentName}** requires a **manual change** that has no API and must be completed in the Power Platform admin center (**Manage → Licensing → Copilot Studio → Manage Agents**).",
+      "wrap": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Request ID", "value": "${requestNumber}" },
+        { "title": "Agent", "value": "${agentName}" },
+        { "title": "Environment", "value": "${environmentName}" },
+        { "title": "Approved top-up (credits)", "value": "${requestedCredits}" },
+        { "title": "Required action", "value": "${requiredAction}" },
+        { "title": "Reason automation was skipped", "value": "${manualReason}" },
+        { "title": "Fulfillment method", "value": "ManualPpac" }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Reminder: PPAC \"Stop usage\" is the only enforcement mechanism. Credit Guardrails observes and routes — it does not stop agents.",
+      "isSubtle": true,
+      "wrap": true,
+      "size": "Small"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open Power Platform admin center",
+      "url": "https://admin.powerplatform.microsoft.com"
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Mark as completed",
+      "style": "positive",
+      "data": {
+        "action": "markManualActionComplete",
+        "creditRequestId": "${creditRequestId}"
+      }
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "View request details",
+      "url": "${requestRecordUrl}"
+    }
+  ]
+}
