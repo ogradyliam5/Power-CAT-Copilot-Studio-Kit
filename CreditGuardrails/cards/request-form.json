@@ -18,39 +18,52 @@
     {
       "type": "FactSet",
       "facts": [
-        { "title": "Current budget (credits)", "value": "${budgetCredits}" },
-        { "title": "Consumed (credits)", "value": "${consumedCredits}" },
-        { "title": "Remaining (credits)", "value": "${remainingCredits}" }
+        { "title": "Current monthly limit (credits)", "value": "${monthlyLimit}" },
+        { "title": "Month-to-date (credits)", "value": "${mtdCredits}" },
+        { "title": "Used", "value": "${percentUsed}%" }
       ]
     },
     {
       "type": "Input.Number",
-      "id": "requestedCredits",
-      "label": "Additional credits requested",
+      "id": "requestedIncrease",
+      "label": "Requested increase (credits)",
       "isRequired": true,
       "errorMessage": "Enter the number of additional credits you need.",
       "min": 1,
-      "placeholder": "e.g. 5000"
+      "placeholder": "e.g. 1000"
     },
     {
       "type": "Input.ChoiceSet",
-      "id": "urgency",
-      "label": "Urgency",
+      "id": "businessImpact",
+      "label": "Business impact",
       "isRequired": true,
-      "errorMessage": "Select an urgency.",
+      "errorMessage": "Select the business impact.",
       "choices": [
-        { "title": "Standard", "value": "standard" },
-        { "title": "Urgent — agent is business critical", "value": "urgent" }
+        { "title": "Blocked build", "value": "BlockedBuild" },
+        { "title": "Blocked test", "value": "BlockedTest" },
+        { "title": "Production risk", "value": "ProductionRisk" },
+        { "title": "Other", "value": "Other" }
+      ]
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "duration",
+      "label": "Duration",
+      "isRequired": true,
+      "errorMessage": "Select a duration.",
+      "choices": [
+        { "title": "This month only", "value": "ThisMonthOnly" },
+        { "title": "Permanent", "value": "Permanent" }
       ],
-      "value": "standard"
+      "value": "ThisMonthOnly"
     },
     {
       "type": "Input.Text",
-      "id": "businessJustification",
-      "label": "Business justification",
+      "id": "justification",
+      "label": "Justification (required)",
       "isMultiline": true,
       "isRequired": true,
-      "errorMessage": "A business justification is required.",
+      "errorMessage": "A justification is required.",
       "placeholder": "Why does this agent need additional credits?"
     }
   ],

@@ -19,7 +19,7 @@
     },
     {
       "type": "TextBlock",
-      "text": "The agent **${agentName}** has consumed **${percentUsed}%** of its credit budget for the period **${periodLabel}**.",
+      "text": "The agent **${agentName}** has consumed **${percentUsed}%** of its monthly credit limit.",
       "wrap": true
     },
     {
@@ -27,11 +27,13 @@
       "facts": [
         { "title": "Agent", "value": "${agentName}" },
         { "title": "Environment", "value": "${environmentName}" },
-        { "title": "Budget (credits)", "value": "${budgetCredits}" },
-        { "title": "Consumed (credits)", "value": "${consumedCredits}" },
-        { "title": "Remaining (credits)", "value": "${remainingCredits}" },
-        { "title": "Threshold", "value": "${thresholdPercent}%" },
-        { "title": "Snapshot taken", "value": "${snapshotTimestamp}" }
+        { "title": "Monthly limit (credits)", "value": "${monthlyLimit}" },
+        { "title": "Month-to-date (credits)", "value": "${mtdCredits}" },
+        { "title": "Used", "value": "${percentUsed}%" },
+        { "title": "Approximate cost", "value": "${currencyEquivalent}" },
+        { "title": "Projected month-end (credits)", "value": "${projectedMonthEnd}" },
+        { "title": "Days remaining this month", "value": "${daysRemaining}" },
+        { "title": "Alert threshold", "value": "${thresholdPercent}%" }
       ]
     },
     {
@@ -45,9 +47,17 @@
   "actions": [
     {
       "type": "Action.Submit",
-      "title": "Request credit top-up",
+      "title": "Request top-up",
       "data": {
         "action": "openRequestForm",
+        "agentBudgetId": "${agentBudgetId}"
+      }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Acknowledge",
+      "data": {
+        "action": "acknowledgeWarning",
         "agentBudgetId": "${agentBudgetId}"
       }
     },
@@ -55,14 +65,6 @@
       "type": "Action.OpenUrl",
       "title": "View budget in Credit Guardrails",
       "url": "${budgetRecordUrl}"
-    },
-    {
-      "type": "Action.Submit",
-      "title": "Dismiss",
-      "data": {
-        "action": "dismissWarning",
-        "agentBudgetId": "${agentBudgetId}"
-      }
     }
   ]
 }

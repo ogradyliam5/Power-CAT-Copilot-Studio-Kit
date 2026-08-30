@@ -19,7 +19,7 @@
     },
     {
       "type": "TextBlock",
-      "text": "An approved credit request for agent **${agentName}** requires a **manual change** that has no API and must be completed in the Power Platform admin center (**Manage → Licensing → Copilot Studio → Manage Agents**).",
+      "text": "An approved credit request for agent **${agentName}** requires a **manual change** that has no API and must be completed in the Power Platform admin center (**Licensing → Copilot Studio → Manage Agents**).",
       "wrap": true
     },
     {
@@ -28,7 +28,8 @@
         { "title": "Request ID", "value": "${requestNumber}" },
         { "title": "Agent", "value": "${agentName}" },
         { "title": "Environment", "value": "${environmentName}" },
-        { "title": "Approved top-up (credits)", "value": "${requestedCredits}" },
+        { "title": "Current limit (credits)", "value": "${currentLimit}" },
+        { "title": "New limit to set (credits)", "value": "${newLimit}" },
         { "title": "Required action", "value": "${requiredAction}" },
         { "title": "Reason automation was skipped", "value": "${manualReason}" },
         { "title": "Fulfillment method", "value": "ManualPpac" }
@@ -50,10 +51,10 @@
     },
     {
       "type": "Action.Submit",
-      "title": "Mark as completed",
+      "title": "Mark applied",
       "style": "positive",
       "data": {
-        "action": "markManualActionComplete",
+        "action": "markApplied",
         "creditRequestId": "${creditRequestId}"
       }
     },

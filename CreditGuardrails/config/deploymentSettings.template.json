@@ -1,12 +1,56 @@
 {
   "EnvironmentVariables": [
     {
-      "SchemaName": "cgk_ExecutorEnabled",
-      "Value": "no"
+      "SchemaName": "cgk_PPApiClientId",
+      "Value": "<ENTRA-APP-CLIENT-ID>"
+    },
+    {
+      "SchemaName": "cgk_PPApiTenantId",
+      "Value": "<ENTRA-TENANT-ID>"
     },
     {
       "SchemaName": "cgk_PPApiSecret",
       "Value": "/subscriptions/<SUBSCRIPTION-ID>/resourceGroups/<RESOURCE-GROUP>/providers/Microsoft.KeyVault/vaults/<KEY-VAULT-NAME>/secrets/<SECRET-NAME>"
+    },
+    {
+      "SchemaName": "cgk_ExecutorEnabled",
+      "Value": "no"
+    },
+    {
+      "SchemaName": "cgk_DefaultAgentLimit",
+      "Value": "500"
+    },
+    {
+      "SchemaName": "cgk_AlertThresholdPct",
+      "Value": "80"
+    },
+    {
+      "SchemaName": "cgk_AutoApproveMax",
+      "Value": "250"
+    },
+    {
+      "SchemaName": "cgk_StandardTierMax",
+      "Value": "5000"
+    },
+    {
+      "SchemaName": "cgk_CreditUnitCost",
+      "Value": "0.01"
+    },
+    {
+      "SchemaName": "cgk_AdminTeamsTeamId",
+      "Value": "<ADMIN-TEAMS-TEAM-ID>"
+    },
+    {
+      "SchemaName": "cgk_AdminTeamsChannelId",
+      "Value": "<ADMIN-TEAMS-CHANNEL-ID>"
+    },
+    {
+      "SchemaName": "cgk_ConsumptionCsvSiteUrl",
+      "Value": "<SHAREPOINT-SITE-URL>"
+    },
+    {
+      "SchemaName": "cgk_ConsumptionCsvLibrary",
+      "Value": "<SHAREPOINT-LIBRARY-NAME>"
     }
   ],
   "ConnectionReferences": [
@@ -44,7 +88,7 @@
   "_notes": [
     "Template only - replace every <PLACEHOLDER> at deployment time. Never commit real connection IDs or secret values.",
     "cgk_PPApiSecret is an Azure Key Vault-backed secret environment variable; the value is a Key Vault secret reference path, never the secret itself.",
-    "[CONFIRM] Reconcile the full cgk_ environment variable list against v1 plan section 5.6 once committed (see docs/plans/).",
+    "Environment variable list per v1 plan section 5.6 (docs/plans/CREDIT_GUARDRAILS_IMPLEMENTATION_PLAN.md), plus cgk_ExecutorEnabled feature flag from section 6 guardrails.",
     "[CONFIRM] Connection reference logical names must match the names generated in the Stage 2 solution build; update here after export."
   ]
 }
