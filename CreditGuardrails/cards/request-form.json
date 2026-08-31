@@ -1,0 +1,88 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Request a credit top-up",
+      "weight": "Bolder",
+      "size": "Large",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Agent: **${agentName}** · Environment: **${environmentName}**",
+      "wrap": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Current monthly limit (credits)", "value": "${monthlyLimit}" },
+        { "title": "Month-to-date (credits)", "value": "${mtdCredits}" },
+        { "title": "Used", "value": "${percentUsed}%" }
+      ]
+    },
+    {
+      "type": "Input.Number",
+      "id": "requestedIncrease",
+      "label": "Requested increase (credits)",
+      "isRequired": true,
+      "errorMessage": "Enter the number of additional credits you need.",
+      "min": 1,
+      "placeholder": "e.g. 1000"
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "businessImpact",
+      "label": "Business impact",
+      "isRequired": true,
+      "errorMessage": "Select the business impact.",
+      "choices": [
+        { "title": "Blocked build", "value": "BlockedBuild" },
+        { "title": "Blocked test", "value": "BlockedTest" },
+        { "title": "Production risk", "value": "ProductionRisk" },
+        { "title": "Other", "value": "Other" }
+      ]
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "duration",
+      "label": "Duration",
+      "isRequired": true,
+      "errorMessage": "Select a duration.",
+      "choices": [
+        { "title": "This month only", "value": "ThisMonthOnly" },
+        { "title": "Permanent", "value": "Permanent" }
+      ],
+      "value": "ThisMonthOnly"
+    },
+    {
+      "type": "Input.Text",
+      "id": "justification",
+      "label": "Justification (required)",
+      "isMultiline": true,
+      "isRequired": true,
+      "errorMessage": "A justification is required.",
+      "placeholder": "Why does this agent need additional credits?"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Submit request",
+      "data": {
+        "action": "submitCreditRequest",
+        "agentBudgetId": "${agentBudgetId}"
+      }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Cancel",
+      "data": {
+        "action": "cancelCreditRequest",
+        "agentBudgetId": "${agentBudgetId}"
+      }
+    }
+  ]
+}

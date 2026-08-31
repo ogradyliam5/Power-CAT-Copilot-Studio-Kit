@@ -1,0 +1,161 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "log_sharedcommondataserviceforapps_4fe21"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_teams": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ppos_SharedTeams"
+        },
+        "api": {
+          "name": "shared_teams"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_an_agent_budget_changes": {
+          "type": "OpenApiConnectionNotification",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest": {
+                "entityname": "cgk_agentbudgets",
+                "scope": 4,
+                "message": 3
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "Compose_pct_used": {
+          "runAfter": {},
+          "type": "Compose",
+          "inputs": "@if(greater(coalesce(triggerBody()?['cgk_monthlylimit'],0),0),div(mul(coalesce(triggerBody()?['cgk_mtdcredits'],0),100),triggerBody()?['cgk_monthlylimit']),0)"
+        },
+        "Switch_on_usage": {
+          "runAfter": {
+            "Compose_pct_used": [
+              "Succeeded"
+            ]
+          },
+          "cases": {
+            "At_or_over_100pct": {
+              "case": true,
+              "actions": {
+                "Set_status_Stopped": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord"
+                    },
+                    "parameters": {
+                      "entityName": "cgk_agentbudgets",
+                      "recordId": "@triggerBody()?['cgk_agentbudgetid']",
+                      "item/cgk_status": "@int(748210003)"
+                    }
+                  }
+                },
+                "Post_100pct_card": {
+                  "runAfter": {
+                    "Set_status_Stopped": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                      "connectionName": "shared_teams",
+                      "operationId": "PostCardToConversation"
+                    },
+                    "parameters": {
+                      "poster": "Flow bot",
+                      "location": "Channel",
+                      "body/recipient/groupId": "PLACEHOLDER_TEAM_ID",
+                      "body/recipient/channelId": "PLACEHOLDER_CHANNEL_ID",
+                      "body/messageBody": "{\"$schema\":\"http://adaptivecards.io/schemas/adaptive-card.json\",\"type\":\"AdaptiveCard\",\"version\":\"1.5\",\"body\":[{\"type\":\"TextBlock\",\"text\":\"Agent reached 100% of its credit budget. PPAC Stop usage is the only enforcement point; this alert does not stop the agent.\",\"wrap\":true,\"weight\":\"Bolder\"}]}"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "actions": {
+              "Condition_threshold_crossed": {
+                "actions": {
+                  "Post_threshold_card": {
+                    "runAfter": {},
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                        "connectionName": "shared_teams",
+                        "operationId": "PostCardToConversation"
+                      },
+                      "parameters": {
+                        "poster": "Flow bot",
+                        "location": "Channel",
+                        "body/recipient/groupId": "PLACEHOLDER_TEAM_ID",
+                        "body/recipient/channelId": "PLACEHOLDER_CHANNEL_ID",
+                        "body/messageBody": "@{concat('{\"$schema\":\"http://adaptivecards.io/schemas/adaptive-card.json\",\"type\":\"AdaptiveCard\",\"version\":\"1.5\",\"body\":[{\"type\":\"TextBlock\",\"weight\":\"Bolder\",\"text\":\"Credit budget warning: ',triggerBody()?[''cgk_name''],' at ',string(outputs(''Compose_pct_used'')),'% of ',string(triggerBody()?[''cgk_monthlylimit'']),' credits.\",\"wrap\":true}],\"actions\":[{\"type\":\"Action.Submit\",\"title\":\"Request top-up\",\"data\":{\"action\":\"requestTopUp\"}}]}')}"
+                      }
+                    }
+                  }
+                },
+                "runAfter": {},
+                "else": {
+                  "actions": {}
+                },
+                "expression": {
+                  "and": [
+                    {
+                      "greaterOrEquals": [
+                        "@outputs('Compose_pct_used')",
+                        "@coalesce(triggerBody()?['cgk_alertthresholdpct'],80)"
+                      ]
+                    }
+                  ]
+                },
+                "type": "If"
+              }
+            }
+          },
+          "expression": "@greaterOrEquals(coalesce(triggerBody()?['cgk_mtdcredits'],0),coalesce(triggerBody()?['cgk_monthlylimit'],0))",
+          "type": "Switch"
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

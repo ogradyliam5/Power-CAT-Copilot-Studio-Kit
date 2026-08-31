@@ -1,0 +1,75 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Credit top-up approval requested",
+      "weight": "Bolder",
+      "size": "Large",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "**${requesterName}** has requested additional credits for agent **${agentName}**.",
+      "wrap": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Request ID", "value": "${requestNumber}" },
+        { "title": "Agent", "value": "${agentName}" },
+        { "title": "Environment", "value": "${environmentName}" },
+        { "title": "Current budget (credits)", "value": "${budgetCredits}" },
+        { "title": "Consumed (credits)", "value": "${consumedCredits}" },
+        { "title": "Requested top-up (credits)", "value": "${requestedCredits}" },
+        { "title": "Urgency", "value": "${urgency}" },
+        { "title": "Approval tier", "value": "${approvalTier}" }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Justification",
+      "weight": "Bolder",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "${businessJustification}",
+      "wrap": true
+    },
+    {
+      "type": "Input.Text",
+      "id": "approverComment",
+      "label": "Comment (optional)",
+      "isMultiline": true,
+      "placeholder": "Add a comment for the requester"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Approve",
+      "style": "positive",
+      "data": {
+        "action": "approveCreditRequest",
+        "creditRequestId": "${creditRequestId}"
+      }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Reject",
+      "style": "destructive",
+      "data": {
+        "action": "rejectCreditRequest",
+        "creditRequestId": "${creditRequestId}"
+      }
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "View request details",
+      "url": "${requestRecordUrl}"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{3c764f31-d0a4-f111-aaac-6045bdd740a6}" name="Credit Guardrails Approver" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Authored by @maker-studio/cds-maker-sdk (persona/security role).</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendcgk_creditrequest" level="Global" />
+    <RolePrivilege name="prvAppendTocgk_creditrequest" level="Global" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvReadAppModule" level="Global" />
+    <RolePrivilege name="prvReadcgk_agentbudget" level="Global" />
+    <RolePrivilege name="prvReadcgk_budgetowner" level="Global" />
+    <RolePrivilege name="prvReadcgk_budgetpolicy" level="Global" />
+    <RolePrivilege name="prvReadcgk_creditrequest" level="Global" />
+    <RolePrivilege name="prvReadcgk_creditsnapshot" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvReadUser" level="Global" />
+    <RolePrivilege name="prvWritecgk_creditrequest" level="Global" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

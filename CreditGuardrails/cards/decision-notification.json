@@ -1,0 +1,46 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Your credit top-up request was ${decisionOutcome}",
+      "weight": "Bolder",
+      "size": "Large",
+      "wrap": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Request ID", "value": "${requestNumber}" },
+        { "title": "Agent", "value": "${agentName}" },
+        { "title": "Requested top-up (credits)", "value": "${requestedCredits}" },
+        { "title": "Decision", "value": "${decisionOutcome}" },
+        { "title": "Decided by", "value": "${approverName}" },
+        { "title": "Decided on", "value": "${decisionTimestamp}" },
+        { "title": "Fulfillment method", "value": "${fulfillmentMethod}" }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Approver comment",
+      "weight": "Bolder",
+      "wrap": true,
+      "isVisible": "${hasApproverComment}"
+    },
+    {
+      "type": "TextBlock",
+      "text": "${approverComment}",
+      "wrap": true,
+      "isVisible": "${hasApproverComment}"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.OpenUrl",
+      "title": "View request",
+      "url": "${requestRecordUrl}"
+    }
+  ]
+}

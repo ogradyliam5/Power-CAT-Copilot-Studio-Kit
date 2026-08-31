@@ -1,0 +1,94 @@
+{
+  "EnvironmentVariables": [
+    {
+      "SchemaName": "cgk_PPApiClientId",
+      "Value": "<ENTRA-APP-CLIENT-ID>"
+    },
+    {
+      "SchemaName": "cgk_PPApiTenantId",
+      "Value": "<ENTRA-TENANT-ID>"
+    },
+    {
+      "SchemaName": "cgk_PPApiSecret",
+      "Value": "/subscriptions/<SUBSCRIPTION-ID>/resourceGroups/<RESOURCE-GROUP>/providers/Microsoft.KeyVault/vaults/<KEY-VAULT-NAME>/secrets/<SECRET-NAME>"
+    },
+    {
+      "SchemaName": "cgk_ExecutorEnabled",
+      "Value": "no"
+    },
+    {
+      "SchemaName": "cgk_DefaultAgentLimit",
+      "Value": "500"
+    },
+    {
+      "SchemaName": "cgk_AlertThresholdPct",
+      "Value": "80"
+    },
+    {
+      "SchemaName": "cgk_AutoApproveMax",
+      "Value": "250"
+    },
+    {
+      "SchemaName": "cgk_StandardTierMax",
+      "Value": "5000"
+    },
+    {
+      "SchemaName": "cgk_CreditUnitCost",
+      "Value": "0.01"
+    },
+    {
+      "SchemaName": "cgk_AdminTeamsTeamId",
+      "Value": "<ADMIN-TEAMS-TEAM-ID>"
+    },
+    {
+      "SchemaName": "cgk_AdminTeamsChannelId",
+      "Value": "<ADMIN-TEAMS-CHANNEL-ID>"
+    },
+    {
+      "SchemaName": "cgk_ConsumptionCsvSiteUrl",
+      "Value": "<SHAREPOINT-SITE-URL>"
+    },
+    {
+      "SchemaName": "cgk_ConsumptionCsvLibrary",
+      "Value": "<SHAREPOINT-LIBRARY-NAME>"
+    }
+  ],
+  "ConnectionReferences": [
+    {
+      "LogicalName": "cgk_CreditGuardrailsDataverse",
+      "ConnectionId": "<DATAVERSE-CONNECTION-ID>",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+    },
+    {
+      "LogicalName": "cgk_CreditGuardrailsTeams",
+      "ConnectionId": "<TEAMS-CONNECTION-ID>",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_teams"
+    },
+    {
+      "LogicalName": "cgk_CreditGuardrailsApprovals",
+      "ConnectionId": "<APPROVALS-CONNECTION-ID>",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
+    },
+    {
+      "LogicalName": "cgk_CreditGuardrailsOffice365Users",
+      "ConnectionId": "<OFFICE365USERS-CONNECTION-ID>",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_office365users"
+    },
+    {
+      "LogicalName": "cgk_CreditGuardrailsSharePoint",
+      "ConnectionId": "<SHAREPOINT-CONNECTION-ID>",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+    },
+    {
+      "LogicalName": "cgk_CreditGuardrailsHTTPWithMicrosoftEntraID",
+      "ConnectionId": "<HTTP-ENTRA-CONNECTION-ID>",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_webcontents"
+    }
+  ],
+  "_notes": [
+    "Template only - replace every <PLACEHOLDER> at deployment time. Never commit real connection IDs or secret values.",
+    "cgk_PPApiSecret is an Azure Key Vault-backed secret environment variable; the value is a Key Vault secret reference path, never the secret itself.",
+    "Environment variable list per v1 plan section 5.6 (docs/plans/CREDIT_GUARDRAILS_IMPLEMENTATION_PLAN.md), plus cgk_ExecutorEnabled feature flag from section 6 guardrails.",
+    "Connection reference logical names below are the real cgk_ names created in the Stage 2 build and added to the solution as components (verified). Stage 3 (#M4-CONN) rebinds the six flow definitions from their current environment connection references to these cgk_ references and re-exports for portability."
+  ]
+}

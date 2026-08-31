@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{f748081a-d0a4-f111-aaac-6045bdd740a6}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="884c3b08-9c44-4521-9e77-87487a6ebf26" name="tab_general" expanded="true" visible="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="4a65e38b-9722-4ebb-87a4-4761d580021c" name="section_general" showlabel="false" visible="true" columns="1">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="669c91dd-afce-42bb-9238-b651e4ba8e4c" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Snapshot" languagecode="1033" />
+                        </labels>
+                        <control id="1dd69e20-f94a-44af-b783-d1a0e82d0ad7" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cgk_name" disabled="false" isrequired="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="9331d55a-5db8-4fc0-9768-778a4d6494bd" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Snapshot Date" languagecode="1033" />
+                        </labels>
+                        <control id="7d22d1a0-5d88-46f5-bb5d-4423b17a5f79" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="cgk_snapshotdate" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="bea1af28-7d1b-4857-b6ca-acf944ca6f64" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MTD Credits" languagecode="1033" />
+                        </labels>
+                        <control id="33db3b12-84bd-42d9-bfb8-3f4f30fc8220" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="cgk_mtdcredits" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="a97bfe58-7734-45bb-81df-b89e8e8bb11f" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Source" languagecode="1033" />
+                        </labels>
+                        <control id="38946e48-4fe3-4b0f-9973-d5a59b6a18ef" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cgk_source" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="116830a9-a549-42aa-b570-54234d02aae7" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Is Billed" languagecode="1033" />
+                        </labels>
+                        <control id="4a97a810-d652-4354-9c46-502fb00b183c" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="cgk_isbilled" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="57b87a52-ee9e-45b7-bfeb-124b9efac948" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Agent Budget" languagecode="1033" />
+                        </labels>
+                        <control id="a0db2c22-b093-43f6-a668-59990fe5e3bc" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cgk_agentbudget" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{dc84a1b1-8e99-46a0-b8dd-c60e1095cd99}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{6b1edf74-4c93-4809-8825-ab55e026496c}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{d8992c4d-174f-4bbf-a339-43e3536755b3}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{9867c737-a987-4226-84f9-4e5848f39bc4}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{0f303790-acb8-46be-92ac-cff949f0a294}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{1f0c19de-784c-4333-86b4-2a9173f4dfa9}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{2c844a0e-9f5f-4585-b12b-fc5e1f7b928f}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{f8fdf128-cb37-4e63-82d2-f8ba6384dcb8}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Credit Snapshot" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

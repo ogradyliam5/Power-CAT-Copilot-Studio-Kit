@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AppModule>
+  <UniqueName>cgk_creditguardrails</UniqueName>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <WebResourceId>4f49081a-d0a4-f111-aaac-6045bdd740a6</WebResourceId>
+  <OptimizedFor></OptimizedFor>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <FormFactor>1</FormFactor>
+  <ClientType>4</ClientType>
+  <NavigationType>0</NavigationType>
+  <AppModuleComponents>
+    <AppModuleComponent type="1" schemaName="cgk_agentbudget" />
+    <AppModuleComponent type="1" schemaName="cgk_budgetowner" />
+    <AppModuleComponent type="1" schemaName="cgk_budgetpolicy" />
+    <AppModuleComponent type="1" schemaName="cgk_creditrequest" />
+    <AppModuleComponent type="1" schemaName="cgk_creditsnapshot" />
+    <AppModuleComponent type="26" id="{aa090be4-5940-47f5-aee2-0e8fb8549fb5}" />
+    <AppModuleComponent type="26" id="{c594685d-c9e8-4803-8d81-2c60ecc321dc}" />
+    <AppModuleComponent type="26" id="{7efbc9fa-cfa4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="26" id="{81fbc9fa-cfa4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="26" id="{82fbc9fa-cfa4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="26" id="{8bfbc9fa-cfa4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="26" id="{8cfbc9fa-cfa4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="26" id="{8dfbc9fa-cfa4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="26" id="{95fbc9fa-cfa4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="26" id="{96fbc9fa-cfa4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="26" id="{9cfbc9fa-cfa4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="26" id="{9ffbc9fa-cfa4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="26" id="{a1fbc9fa-cfa4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="26" id="{a3fbc9fa-cfa4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="26" id="{70512eab-d7b7-453a-9f23-60c0e3e86484}" />
+    <AppModuleComponent type="26" id="{8d9af632-10ec-4e8f-a736-6a790f536ee8}" />
+    <AppModuleComponent type="26" id="{ee6aa477-8c0c-4c66-ae8c-8388d4669348}" />
+    <AppModuleComponent type="26" id="{c4ff2101-0d06-453e-87f4-8b3b35085a72}" />
+    <AppModuleComponent type="26" id="{7f817e04-135c-45ac-8e9f-a700a35ee32a}" />
+    <AppModuleComponent type="26" id="{a5d982c9-e8f2-4b7a-9570-ad9a7b663562}" />
+    <AppModuleComponent type="26" id="{4a1bf7f5-6d8e-41be-86a2-cbb5f30c02e4}" />
+    <AppModuleComponent type="26" id="{e7847d02-7ef9-4232-986d-ed0af41e8db1}" />
+    <AppModuleComponent type="59" id="{c4cf0f14-d0a4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="59" id="{c5cf0f14-d0a4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="59" id="{c6cf0f14-d0a4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="60" id="{7c3133cf-41fd-4015-95cf-228c0767ddcb}" />
+    <AppModuleComponent type="60" id="{e0455a41-5340-4728-911f-3b50333eaf95}" />
+    <AppModuleComponent type="60" id="{cdcf0f14-d0a4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="60" id="{e748081a-d0a4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="60" id="{f748081a-d0a4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="60" id="{1a49081a-d0a4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="60" id="{3e49081a-d0a4-f111-aaac-6045bdd740a6}" />
+    <AppModuleComponent type="60" id="{5a45bcdd-d052-4731-8a68-75c571338a85}" />
+    <AppModuleComponent type="60" id="{454e0bf4-f05d-4314-aac8-aeedb11e2aaf}" />
+    <AppModuleComponent type="60" id="{db5c15ea-4237-467d-9030-e219fe7bca52}" />
+    <AppModuleComponent type="62" schemaName="cgk_creditguardrails" />
+  </AppModuleComponents>
+  <AppModuleRoleMaps>
+    <Role id="{5021fd29-d0a4-f111-aaac-6045bdd740a6}" />
+    <Role id="{3c764f31-d0a4-f111-aaac-6045bdd740a6}" />
+    <Role id="{55764f31-d0a4-f111-aaac-6045bdd740a6}" />
+    <Role id="{627090ff-40a3-4053-8790-584edc5be201}" />
+    <Role id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+  </AppModuleRoleMaps>
+  <LocalizedNames>
+    <LocalizedName description="Credit Guardrails" languagecode="1033" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description description="Agent credit budgets, 80% early-warning alerts, and a request-more-credits approval workflow for Copilot Studio agents. Observes consumption, routes top-up approvals, and automates allocation changes where an API exists. PPAC Stop usage remains the only enforcement point." languagecode="1033" />
+  </Descriptions>
+  <appsettings>
+    <appsetting settingdefinitionid.uniquename="AppChannel">
+      <iscustomizable>1</iscustomizable>
+      <value>1</value>
+    </appsetting>
+  </appsettings>
+</AppModule>

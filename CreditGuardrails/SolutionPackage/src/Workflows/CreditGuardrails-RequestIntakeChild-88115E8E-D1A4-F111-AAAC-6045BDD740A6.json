@@ -1,0 +1,145 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "log_sharedcommondataserviceforapps_4fe21"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "CreditRequestId": {
+                  "type": "string",
+                  "title": "Credit Request Id",
+                  "x-ms-content-hint": "TEXT",
+                  "description": "GUID of the cgk_creditrequest row to process"
+                }
+              },
+              "required": [
+                "CreditRequestId"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_request": {
+          "runAfter": {},
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem"
+            },
+            "parameters": {
+              "entityName": "cgk_creditrequests",
+              "recordId": "@triggerBody()['CreditRequestId']"
+            }
+          }
+        },
+        "List_policy": {
+          "runAfter": {
+            "Get_request": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "cgk_budgetpolicies",
+              "$top": 1
+            }
+          }
+        },
+        "Compose_tier": {
+          "runAfter": {
+            "List_policy": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(lessOrEquals(coalesce(body('Get_request')?['cgk_requestedincrease'],0), coalesce(first(body('List_policy')?['value'])?['cgk_autoapprovemax'],250)), 100000000, if(lessOrEquals(coalesce(body('Get_request')?['cgk_requestedincrease'],0), coalesce(first(body('List_policy')?['value'])?['cgk_standardtiermax'],5000)), 100000001, 100000002))"
+        },
+        "Update_request": {
+          "runAfter": {
+            "Compose_tier": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord"
+            },
+            "parameters": {
+              "entityName": "cgk_creditrequests",
+              "recordId": "@triggerBody()['CreditRequestId']",
+              "item/cgk_tier": "@outputs('Compose_tier')",
+              "item/cgk_currentlimit": "@coalesce(body('Get_request')?['cgk_currentlimit'],0)",
+              "item/cgk_status": 100000000
+            }
+          }
+        },
+        "Respond_to_parent": {
+          "runAfter": {
+            "Update_request": [
+              "Succeeded"
+            ]
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "tier": "@string(outputs('Compose_tier'))"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "tier": {
+                  "type": "string",
+                  "title": "Tier",
+                  "x-ms-content-hint": "TEXT"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

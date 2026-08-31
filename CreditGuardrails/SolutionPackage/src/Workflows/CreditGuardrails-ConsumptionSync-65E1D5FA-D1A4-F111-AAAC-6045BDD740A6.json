@@ -1,0 +1,84 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "log_sharedcommondataserviceforapps_4fe21"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "Apply_to_each_budget": {
+          "foreach": "@body('List_budgets')?['value']",
+          "actions": {
+            "Update_budget": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord"
+                },
+                "parameters": {
+                  "entityName": "cgk_agentbudgets",
+                  "item/cgk_projectedmonthend": "@if(greater(dayOfMonth(utcNow()),0), mul(div(coalesce(items('Apply_to_each_budget')?['cgk_mtdcredits'],0), dayOfMonth(utcNow())), 30), coalesce(items('Apply_to_each_budget')?['cgk_mtdcredits'],0))",
+                  "item/cgk_status": "@if(greaterOrEquals(coalesce(items('Apply_to_each_budget')?['cgk_mtdcredits'],0),coalesce(items('Apply_to_each_budget')?['cgk_monthlylimit'],0)), 100000002, if(greaterOrEquals(div(mul(coalesce(items('Apply_to_each_budget')?['cgk_mtdcredits'],0),100),max(coalesce(items('Apply_to_each_budget')?['cgk_monthlylimit'],1),1)),coalesce(items('Apply_to_each_budget')?['cgk_alertthresholdpct'],80)), 100000001, 100000000))",
+                  "recordId": "@items('Apply_to_each_budget')?['cgk_agentbudgetid']"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "List_budgets": [
+              "Succeeded"
+            ]
+          },
+          "type": "Foreach"
+        },
+        "List_budgets": {
+          "runAfter": {},
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "cgk_agentbudgets"
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

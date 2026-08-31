@@ -1,0 +1,70 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "style": "warning",
+      "bleed": true,
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "⚠️ Credit budget threshold reached",
+          "weight": "Bolder",
+          "size": "Large",
+          "wrap": true
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "The agent **${agentName}** has consumed **${percentUsed}%** of its monthly credit limit.",
+      "wrap": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Agent", "value": "${agentName}" },
+        { "title": "Environment", "value": "${environmentName}" },
+        { "title": "Monthly limit (credits)", "value": "${monthlyLimit}" },
+        { "title": "Month-to-date (credits)", "value": "${mtdCredits}" },
+        { "title": "Used", "value": "${percentUsed}%" },
+        { "title": "Approximate cost", "value": "${currencyEquivalent}" },
+        { "title": "Projected month-end (credits)", "value": "${projectedMonthEnd}" },
+        { "title": "Days remaining this month", "value": "${daysRemaining}" },
+        { "title": "Alert threshold", "value": "${thresholdPercent}%" }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Enforcement (stopping usage) is only available in the Power Platform admin center. This notification does not change the agent's behavior.",
+      "isSubtle": true,
+      "wrap": true,
+      "size": "Small"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Request top-up",
+      "data": {
+        "action": "openRequestForm",
+        "agentBudgetId": "${agentBudgetId}"
+      }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Acknowledge",
+      "data": {
+        "action": "acknowledgeWarning",
+        "agentBudgetId": "${agentBudgetId}"
+      }
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "View budget in Credit Guardrails",
+      "url": "${budgetRecordUrl}"
+    }
+  ]
+}

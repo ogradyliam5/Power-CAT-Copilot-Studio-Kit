@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{4a1bf7f5-6d8e-41be-86a2-cbb5f30c02e4}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="cgk_requestnumber" select="1" icon="1" preview="1">
+        <row name="result" id="cgk_creditrequestid">
+          <cell name="cgk_requestnumber" width="300" />
+          <cell name="cgk_scope" width="150" />
+          <cell name="cgk_currentlimit" width="150" />
+          <cell name="cgk_requestedincrease" width="150" />
+          <cell name="cgk_agentbudget" width="150" />
+          <cell name="cgk_requester" width="150" />
+          <cell name="cgk_approver" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="cgk_creditrequest">
+          <attribute name="cgk_creditrequestid" />
+          <attribute name="cgk_requestnumber" />
+          <attribute name="cgk_scope" />
+          <attribute name="cgk_currentlimit" />
+          <attribute name="cgk_requestedincrease" />
+          <attribute name="cgk_agentbudget" />
+          <attribute name="cgk_requester" />
+          <attribute name="cgk_approver" />
+          <order attribute="cgk_requestnumber" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Credit Requests" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,112 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "log_sharedcommondataserviceforapps_4fe21"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "Apply_to_each_request": {
+          "foreach": "@body('List_expiring')?['value']",
+          "actions": {
+            "Condition_expired": {
+              "actions": {
+                "Set_expired": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord"
+                    },
+                    "parameters": {
+                      "entityName": "cgk_creditrequests",
+                      "item/cgk_status": 100000006,
+                      "recordId": "@items('Apply_to_each_request')?['cgk_creditrequestid']"
+                    }
+                  }
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {}
+              },
+              "expression": {
+                "and": [
+                  {
+                    "less": [
+                      "@coalesce(items('Apply_to_each_request')?['cgk_expirydate'],'2999-01-01')",
+                      "@utcNow()"
+                    ]
+                  }
+                ]
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "List_expiring": [
+              "Succeeded"
+            ]
+          },
+          "type": "Foreach"
+        },
+        "Compose_digest": {
+          "runAfter": {
+            "Apply_to_each_request": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "Credit Guardrails daily digest: @{length(body('List_expiring')?['value'])} ThisMonthOnly raise(s) evaluated for expiry."
+        },
+        "List_expiring": {
+          "runAfter": {},
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "$filter": "cgk_duration eq 100000000 and cgk_status eq 100000005",
+              "entityName": "cgk_creditrequests"
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

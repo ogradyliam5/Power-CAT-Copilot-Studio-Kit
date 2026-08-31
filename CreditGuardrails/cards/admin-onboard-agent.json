@@ -1,0 +1,68 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "🆕 New agent detected — set up a credit budget",
+      "weight": "Bolder",
+      "size": "Large",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Consumption Sync found a Copilot Studio agent that is consuming credits but has no Credit Guardrails budget. Unmonitored agents have no thresholds, no alerts and no approval routing.",
+      "wrap": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Agent", "value": "${agentName}" },
+        { "title": "Environment", "value": "${environmentName}" },
+        { "title": "Owner", "value": "${agentOwnerName}" },
+        { "title": "Credits consumed (period to date)", "value": "${consumedCredits}" },
+        { "title": "First seen", "value": "${firstSeenTimestamp}" },
+        { "title": "Current status", "value": "Unmonitored" }
+      ]
+    },
+    {
+      "type": "Input.Number",
+      "id": "initialBudgetCredits",
+      "label": "Initial budget (credits)",
+      "min": 1,
+      "placeholder": "e.g. 10000"
+    },
+    {
+      "type": "TextBlock",
+      "text": "To review tenant-wide credit allocation, use the Power Platform admin center (Manage → Licensing → Copilot Studio → Manage Agents).",
+      "isSubtle": true,
+      "wrap": true,
+      "size": "Small"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Create budget",
+      "style": "positive",
+      "data": {
+        "action": "onboardAgentBudget",
+        "agentInventoryId": "${agentInventoryId}"
+      }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Ignore this agent",
+      "data": {
+        "action": "ignoreAgent",
+        "agentInventoryId": "${agentInventoryId}"
+      }
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open Power Platform admin center",
+      "url": "https://admin.powerplatform.microsoft.com"
+    }
+  ]
+}

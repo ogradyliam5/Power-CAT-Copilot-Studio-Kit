@@ -1,0 +1,186 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Credit Guardrails - Power Platform Licensing",
+    "description": "Custom connector for the Power Platform API licensing allocationsV2 operations used by the Credit Guardrails Allocation Executor flow. Copilot Credits are represented by the entitlement ID 'MCSMessages' and are managed through the licensing/allocationsV2 operations. Source of truth: Microsoft Learn tutorial 'Manage Copilot credit allocations programmatically'.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Copilot Agent Kit - Credit Guardrails",
+      "url": "https://github.com/microsoft/Power-CAT-Copilot-Studio-Kit"
+    }
+  },
+  "host": "api.powerplatform.com",
+  "basePath": "/",
+  "schemes": ["https"],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+  "paths": {
+    "/licensing/allocationsV2/availability": {
+      "get": {
+        "operationId": "GetAllocationAvailability",
+        "summary": "Get Copilot credit allocation availability",
+        "description": "Reports how much MCSMessages (Copilot Credits) capacity is available to allocate. Filter by environment with $filter=environmentId eq '<environment-id>' and EntitlementId in ('MCSMessages').",
+        "parameters": [
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "default": "2024-10-01",
+            "x-ms-summary": "API version"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "x-ms-summary": "Filter",
+            "description": "OData filter, e.g. environmentId eq '<environment-id>' and EntitlementId in ('MCSMessages')"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Availability for the requested scope",
+            "schema": {
+              "$ref": "#/definitions/AllocationAvailabilityResponse"
+            }
+          },
+          "401": { "description": "Missing, expired, or wrong-audience token" },
+          "403": { "description": "Calling identity lacks tenant licensing access" },
+          "429": { "description": "Throttled - honor retry guidance" },
+          "default": { "description": "Error" }
+        }
+      }
+    },
+    "/licensing/allocationsV2": {
+      "put": {
+        "operationId": "PutAllocation",
+        "summary": "Update Copilot credit allocation for an environment",
+        "description": "Writes an environment's MCSMessages (Copilot Credits) allocation and its enforcement rules (for example TenantPool). Read the current allocation first and submit the complete intended configuration. Errors such as TenantPoolLockedByPolicy must route the request to the manual PPAC fulfillment path.",
+        "parameters": [
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "default": "2024-10-01",
+            "x-ms-summary": "API version"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AllocationPutRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Allocation updated" },
+          "400": { "description": "Invalid request (including policy errors such as TenantPoolLockedByPolicy - handle via the manual PPAC path)" },
+          "401": { "description": "Missing, expired, or wrong-audience token" },
+          "403": { "description": "Calling identity lacks tenant licensing access" },
+          "429": { "description": "Throttled - honor retry guidance" },
+          "default": { "description": "Error" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "AllocationAvailabilityResponse": {
+      "type": "object",
+      "properties": {
+        "entitlementAllocationsAvailable": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "entitlementId": {
+                "type": "string",
+                "description": "Entitlement ID, e.g. MCSMessages",
+                "x-ms-summary": "Entitlement ID"
+              },
+              "availableQuantity": {
+                "type": "number",
+                "description": "Credits available to allocate",
+                "x-ms-summary": "Available quantity"
+              }
+            }
+          }
+        }
+      }
+    },
+    "AllocationPutRequest": {
+      "type": "object",
+      "required": ["scope", "allocatedEntitlements"],
+      "properties": {
+        "scope": {
+          "type": "object",
+          "required": ["environmentId"],
+          "properties": {
+            "environmentId": {
+              "type": "string",
+              "description": "Target environment ID",
+              "x-ms-summary": "Environment ID"
+            }
+          }
+        },
+        "allocatedEntitlements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["entitlementId", "allocation"],
+            "properties": {
+              "entitlementId": {
+                "type": "string",
+                "default": "MCSMessages",
+                "description": "Entitlement ID - MCSMessages for Copilot Credits",
+                "x-ms-summary": "Entitlement ID"
+              },
+              "allocation": {
+                "type": "object",
+                "required": ["quantity"],
+                "properties": {
+                  "quantity": {
+                    "type": "number",
+                    "description": "Total credits to allocate to the environment (absolute value, not a delta)",
+                    "x-ms-summary": "Quantity"
+                  }
+                }
+              },
+              "enforcementRules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ruleType": {
+                      "type": "string",
+                      "description": "Enforcement rule type, e.g. TenantPool",
+                      "x-ms-summary": "Rule type"
+                    },
+                    "enabled": {
+                      "type": "boolean",
+                      "x-ms-summary": "Enabled"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "securityDefinitions": {
+    "oauth2-auth": {
+      "type": "oauth2",
+      "flow": "accessCode",
+      "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize",
+      "tokenUrl": "https://login.microsoftonline.com/common/oauth2/token",
+      "scopes": {}
+    }
+  },
+  "security": [
+    { "oauth2-auth": [] }
+  ]
+}

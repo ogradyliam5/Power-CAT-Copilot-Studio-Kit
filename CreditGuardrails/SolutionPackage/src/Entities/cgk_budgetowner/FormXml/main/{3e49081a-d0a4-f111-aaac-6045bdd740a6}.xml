@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{3e49081a-d0a4-f111-aaac-6045bdd740a6}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="6c5a3377-9ffa-41fd-ae2b-ecdabfdd9ee2" name="tab_general" expanded="true" visible="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="4a953ce9-ad83-4a5b-924d-0ee680e714a5" name="section_general" showlabel="false" visible="true" columns="1">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="ed5b440e-9d0a-4546-8704-a567b86de718" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Routing Name" languagecode="1033" />
+                        </labels>
+                        <control id="62982aea-c693-44e6-b30d-7d4c7902ad8b" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cgk_name" disabled="false" isrequired="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="8dee16d4-7e4d-4cf5-bc4d-91f51aaa41ff" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Environment ID" languagecode="1033" />
+                        </labels>
+                        <control id="abc5b8a8-b6ba-4ef4-8933-06a9756f6c14" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cgk_environmentid" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="05c5af15-aaf0-4772-9dfe-b4ec8800f76e" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Escalation Group" languagecode="1033" />
+                        </labels>
+                        <control id="d1a2ad69-e64a-46e6-bb0f-5617356333cc" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cgk_escalationgroup" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="556fd319-f79a-42bb-af14-7ae17a977121" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Teams Channel ID" languagecode="1033" />
+                        </labels>
+                        <control id="6a58eb4e-69b6-4e29-8f76-e090d30f7e09" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cgk_teamschannelid" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="a34ddb50-ece7-48f4-828d-3e12e98bd328" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="f3d10cb5-a88e-4f30-9c00-dcb5e996d2f7" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cgk_owner" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{31a74612-39aa-498e-bdbf-784ad2b209d9}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{c077f0ff-170f-486a-9929-88fc9a4b79ff}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{fc5d975e-29de-40eb-ac2b-8e63c372b1f7}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{adc8ae50-dcf2-4b14-8a3b-6982df03ab32}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{244fb947-4a33-4be8-aa91-0ddd727808d5}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{e57efdcd-cc89-43ac-a710-f2010eddcb74}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{c44036dd-226c-42d7-aedd-925c54a36007}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{f124325d-3f7a-4e02-823b-a5661d3386d0}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Budget Owner" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>
