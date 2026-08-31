@@ -1,0 +1,338 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "log_sharedcommondataserviceforapps_4fe21"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_teams": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ppos_SharedTeams"
+        },
+        "api": {
+          "name": "shared_teams"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "properties": {
+                "CreditRequestId": {
+                  "description": "GUID of the approved cgk_creditrequest row to apply",
+                  "title": "Credit Request Id",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "CreditRequestId"
+              ],
+              "type": "object"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_request": {
+          "runAfter": {},
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem"
+            },
+            "parameters": {
+              "entityName": "cgk_creditrequests",
+              "recordId": "@triggerBody()['CreditRequestId']"
+            }
+          }
+        },
+        "List_executor_flag": {
+          "runAfter": {
+            "Get_request": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "$expand": "environmentvariabledefinition_environmentvariablevalue($select=value)",
+              "$filter": "schemaname eq 'cgk_ExecutorEnabled'",
+              "$top": 1,
+              "entityName": "environmentvariabledefinitions"
+            }
+          }
+        },
+        "Compose_executor_enabled": {
+          "runAfter": {
+            "List_executor_flag": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@toLower(coalesce(first(first(body('List_executor_flag')?['value'])?['environmentvariabledefinition_environmentvariablevalue'])?['value'], first(body('List_executor_flag')?['value'])?['defaultvalue'], 'no'))"
+        },
+        "Switch_on_scope": {
+          "runAfter": {
+            "Compose_executor_enabled": [
+              "Succeeded"
+            ]
+          },
+          "cases": {
+            "EnvironmentAllocation": {
+              "case": 100000001,
+              "actions": {
+                "Condition_executor_enabled": {
+                  "actions": {
+                    "HTTP_get_availability": {
+                      "runAfter": {},
+                      "type": "Http",
+                      "inputs": {
+                        "authentication": {
+                          "audience": "https://api.powerplatform.com/",
+                          "type": "ManagedServiceIdentity"
+                        },
+                        "method": "GET",
+                        "uri": "https://api.powerplatform.com/licensing/allocationsV2/availability?api-version=2024-10-01"
+                      }
+                    },
+                    "HTTP_put_allocation": {
+                      "runAfter": {
+                        "HTTP_get_availability": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Http",
+                      "inputs": {
+                        "authentication": {
+                          "audience": "https://api.powerplatform.com/",
+                          "type": "ManagedServiceIdentity"
+                        },
+                        "body": {
+                          "entitlementType": "MCSMessages",
+                          "quantity": "@add(coalesce(body('Get_request')?['cgk_currentlimit'],0),coalesce(body('Get_request')?['cgk_requestedincrease'],0))"
+                        },
+                        "method": "PUT",
+                        "uri": "https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01"
+                      }
+                    },
+                    "Condition_tenant_pool_locked": {
+                      "actions": {
+                        "Post_manual_card_locked": {
+                          "runAfter": {},
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                              "connectionName": "shared_teams",
+                              "operationId": "PostCardToConversation"
+                            },
+                            "parameters": {
+                              "body/messageBody": "{\"$schema\":\"http://adaptivecards.io/schemas/adaptive-card.json\",\"type\":\"AdaptiveCard\",\"version\":\"1.5\",\"body\":[{\"type\":\"TextBlock\",\"weight\":\"Bolder\",\"wrap\":true,\"text\":\"Admin action required: allocation change blocked by TenantPoolLockedByPolicy. Apply manually in PPAC (Licensing > Copilot Studio > Manage Agents).\"}],\"actions\":[{\"type\":\"Action.OpenUrl\",\"title\":\"Open Power Platform admin center\",\"url\":\"https://admin.powerplatform.microsoft.com\"}]}",
+                              "body/recipient/channelId": "PLACEHOLDER_CHANNEL_ID",
+                              "body/recipient/groupId": "PLACEHOLDER_TEAM_ID",
+                              "location": "Channel",
+                              "poster": "Flow bot"
+                            }
+                          }
+                        },
+                        "Set_manual_locked": {
+                          "runAfter": {
+                            "Post_manual_card_locked": [
+                              "Succeeded"
+                            ]
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "UpdateOnlyRecord"
+                            },
+                            "parameters": {
+                              "entityName": "cgk_creditrequests",
+                              "item/cgk_applicationmethod": 100000001,
+                              "recordId": "@triggerBody()['CreditRequestId']"
+                            }
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "HTTP_put_allocation": [
+                          "Succeeded",
+                          "Failed"
+                        ]
+                      },
+                      "else": {
+                        "actions": {
+                          "Set_applied_api": {
+                            "runAfter": {},
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                "connectionName": "shared_commondataserviceforapps",
+                                "operationId": "UpdateOnlyRecord"
+                              },
+                              "parameters": {
+                                "entityName": "cgk_creditrequests",
+                                "item/cgk_appliedon": "@utcNow()",
+                                "item/cgk_applicationmethod": 100000000,
+                                "item/cgk_status": 100000005,
+                                "recordId": "@triggerBody()['CreditRequestId']"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "expression": {
+                        "and": [
+                          {
+                            "contains": [
+                              "@string(body('HTTP_put_allocation'))",
+                              "TenantPoolLockedByPolicy"
+                            ]
+                          }
+                        ]
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {},
+                  "else": {
+                    "actions": {
+                      "Post_manual_card_disabled": {
+                        "runAfter": {},
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                            "connectionName": "shared_teams",
+                            "operationId": "PostCardToConversation"
+                          },
+                          "parameters": {
+                            "body/messageBody": "{\"$schema\":\"http://adaptivecards.io/schemas/adaptive-card.json\",\"type\":\"AdaptiveCard\",\"version\":\"1.5\",\"body\":[{\"type\":\"TextBlock\",\"weight\":\"Bolder\",\"wrap\":true,\"text\":\"Executor is disabled (cgk_ExecutorEnabled = No). Apply the approved environment allocation manually in PPAC.\"}],\"actions\":[{\"type\":\"Action.OpenUrl\",\"title\":\"Open Power Platform admin center\",\"url\":\"https://admin.powerplatform.microsoft.com\"}]}",
+                            "body/recipient/channelId": "PLACEHOLDER_CHANNEL_ID",
+                            "body/recipient/groupId": "PLACEHOLDER_TEAM_ID",
+                            "location": "Channel",
+                            "poster": "Flow bot"
+                          }
+                        }
+                      },
+                      "Set_manual_disabled": {
+                        "runAfter": {
+                          "Post_manual_card_disabled": [
+                            "Succeeded"
+                          ]
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "UpdateOnlyRecord"
+                          },
+                          "parameters": {
+                            "entityName": "cgk_creditrequests",
+                            "item/cgk_applicationmethod": 100000001,
+                            "recordId": "@triggerBody()['CreditRequestId']"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "expression": {
+                    "and": [
+                      {
+                        "equals": [
+                          "@outputs('Compose_executor_enabled')",
+                          "yes"
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "If"
+                }
+              }
+            }
+          },
+          "default": {
+            "actions": {
+              "Post_admin_ppac_card": {
+                "runAfter": {},
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                    "connectionName": "shared_teams",
+                    "operationId": "PostCardToConversation"
+                  },
+                  "parameters": {
+                    "body/messageBody": "@{concat('{\"$schema\":\"http://adaptivecards.io/schemas/adaptive-card.json\",\"type\":\"AdaptiveCard\",\"version\":\"1.5\",\"body\":[{\"type\":\"TextBlock\",\"weight\":\"Bolder\",\"wrap\":true,\"text\":\"Admin action required in PPAC: set the agent limit for request ',body(''Get_request'')?[''cgk_requestnumber''],'. No API exists for agent limits — apply manually in Licensing > Copilot Studio > Manage Agents.\"}],\"actions\":[{\"type\":\"Action.OpenUrl\",\"title\":\"Open Power Platform admin center\",\"url\":\"https://admin.powerplatform.microsoft.com\"}]}')}",
+                    "body/recipient/channelId": "PLACEHOLDER_CHANNEL_ID",
+                    "body/recipient/groupId": "PLACEHOLDER_TEAM_ID",
+                    "location": "Channel",
+                    "poster": "Flow bot"
+                  }
+                }
+              },
+              "Set_manual_agentlimit": {
+                "runAfter": {
+                  "Post_admin_ppac_card": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "UpdateOnlyRecord"
+                  },
+                  "parameters": {
+                    "entityName": "cgk_creditrequests",
+                    "item/cgk_applicationmethod": 100000001,
+                    "recordId": "@triggerBody()['CreditRequestId']"
+                  }
+                }
+              }
+            }
+          },
+          "expression": "@coalesce(body('Get_request')?['cgk_scope'],100000000)",
+          "type": "Switch"
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{1a49081a-d0a4-f111-aaac-6045bdd740a6}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="3e3e526a-7ceb-45cb-b23d-95426067a850" name="tab_general" expanded="true" visible="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="12d3c23a-f5a5-4655-90e7-0e45d50f48c4" name="section_general" showlabel="false" visible="true" columns="11">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="9d47a223-524e-49ea-b272-642ede596ddd" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Policy Name" languagecode="1033" />
+                        </labels>
+                        <control id="8e345231-703e-47df-89ae-bc6b96eb739c" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cgk_name" disabled="false" isrequired="true" />
+                      </cell>
+                      <cell id="56bd9d64-7ce1-4a06-b94f-f07b50a73aeb" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Default Agent Limit" languagecode="1033" />
+                        </labels>
+                        <control id="c1f96fda-9ce4-41f8-a01e-1186eaf90de2" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="cgk_defaultagentlimit" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="348c9893-e464-451e-b718-7fd3ff50822f" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Alert Threshold %" languagecode="1033" />
+                        </labels>
+                        <control id="6c38d8d0-f85c-451b-bd18-1582f774528f" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="cgk_alertthresholdpct" disabled="false" isrequired="false" />
+                      </cell>
+                      <cell id="b4a40a4c-631f-4130-ad99-52e575a48f34" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Auto-Approve Max" languagecode="1033" />
+                        </labels>
+                        <control id="2872d977-38d3-4624-af35-364dbc22621c" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="cgk_autoapprovemax" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="5485bd27-4207-45d5-b644-a83863485fef" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Standard Tier Max" languagecode="1033" />
+                        </labels>
+                        <control id="74d4eaab-d6c3-413f-af23-e9e38a464e0c" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="cgk_standardtiermax" disabled="false" isrequired="false" />
+                      </cell>
+                      <cell id="caaad8d3-527a-45e7-b3c5-7fac68a5b053" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Credit Unit Cost" languagecode="1033" />
+                        </labels>
+                        <control id="1436b923-2608-44df-b89d-c05a365ddd4d" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="cgk_creditunitcost" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="49e23644-c06d-4d07-9ae8-20763d075ced" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Approval SLA Hours" languagecode="1033" />
+                        </labels>
+                        <control id="700a7c69-96cb-4b2a-9754-7c689b5bd098" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="cgk_approveslahours" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{d351d31c-31ae-4101-b8ea-9e72b792057e}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{dbf53cda-25b3-443a-bdd4-60ed09ee3554}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{944d5918-7643-4a62-a7fd-f8bf56784310}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{130abaed-8885-47c1-8fe5-32a0f50e9a54}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{960d32f0-2938-40cd-8578-480f961954d0}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{29eeca3e-857d-43d8-a929-82848c865bb0}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{67ec5a60-92f7-45ff-a67d-8e1a263199b9}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{dd551c2b-8661-4ddd-92e5-bcb89123ea97}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Budget Policy" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

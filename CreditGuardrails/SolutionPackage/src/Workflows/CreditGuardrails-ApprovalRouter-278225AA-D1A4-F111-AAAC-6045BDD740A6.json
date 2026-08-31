@@ -1,0 +1,175 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "log_sharedcommondataserviceforapps_4fe21"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_approvals": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_providerssharedapprovals_dbcc0829"
+        },
+        "api": {
+          "name": "shared_approvals"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "properties": {
+                "CreditRequestId": {
+                  "description": "GUID of the cgk_creditrequest row to route",
+                  "title": "Credit Request Id",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "CreditRequestId"
+              ],
+              "type": "object"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_request": {
+          "runAfter": {},
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem"
+            },
+            "parameters": {
+              "entityName": "cgk_creditrequests",
+              "recordId": "@triggerBody()['CreditRequestId']"
+            }
+          }
+        },
+        "Switch_on_tier": {
+          "runAfter": {
+            "Get_request": [
+              "Succeeded"
+            ]
+          },
+          "cases": {
+            "AutoApprove": {
+              "case": 100000000,
+              "actions": {
+                "Set_AutoApproved": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord"
+                    },
+                    "parameters": {
+                      "entityName": "cgk_creditrequests",
+                      "item/cgk_decisiondate": "@utcNow()",
+                      "item/cgk_status": 100000001,
+                      "recordId": "@triggerBody()['CreditRequestId']"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "actions": {
+              "Set_PendingApproval": {
+                "runAfter": {},
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "UpdateOnlyRecord"
+                  },
+                  "parameters": {
+                    "entityName": "cgk_creditrequests",
+                    "item/cgk_status": 100000002,
+                    "recordId": "@triggerBody()['CreditRequestId']"
+                  }
+                }
+              },
+              "Start_approval": {
+                "runAfter": {
+                  "Set_PendingApproval": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals",
+                    "connectionName": "shared_approvals",
+                    "operationId": "StartAndWaitForAnApproval"
+                  },
+                  "parameters": {
+                    "approvalType": "Basic",
+                    "approvalCreationInput/assignedTo": "@coalesce(body('Get_request')?['_cgk_approver_value'],'')",
+                    "approvalCreationInput/details": "@concat('Credit request ',body('Get_request')?['cgk_requestnumber'],' — increase ',string(body('Get_request')?['cgk_requestedincrease']),' credits. Justification: ',coalesce(body('Get_request')?['cgk_justification'],''))",
+                    "approvalCreationInput/title": "@concat('Credit top-up approval: ',body('Get_request')?['cgk_requestnumber'])"
+                  }
+                }
+              },
+              "Set_decision": {
+                "runAfter": {
+                  "Start_approval": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "UpdateOnlyRecord"
+                  },
+                  "parameters": {
+                    "entityName": "cgk_creditrequests",
+                    "item/cgk_decisioncomment": "@first(outputs('Start_approval')?['body/responses'])?['comments']",
+                    "item/cgk_decisiondate": "@utcNow()",
+                    "item/cgk_status": "@if(equals(outputs('Start_approval')?['body/outcome'],'Approve'),100000003,100000004)",
+                    "recordId": "@triggerBody()['CreditRequestId']"
+                  }
+                }
+              }
+            }
+          },
+          "expression": "@coalesce(body('Get_request')?['cgk_tier'],100000001)",
+          "type": "Switch"
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

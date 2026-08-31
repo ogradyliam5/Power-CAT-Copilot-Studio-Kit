@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{5021fd29-d0a4-f111-aaac-6045bdd740a6}" name="Credit Guardrails Administrator" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Authored by @maker-studio/cds-maker-sdk (persona/security role).</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendcgk_agentbudget" level="Global" />
+    <RolePrivilege name="prvAppendcgk_creditrequest" level="Global" />
+    <RolePrivilege name="prvAppendcgk_creditsnapshot" level="Global" />
+    <RolePrivilege name="prvAppendTocgk_agentbudget" level="Global" />
+    <RolePrivilege name="prvAppendTocgk_creditrequest" level="Global" />
+    <RolePrivilege name="prvAppendTocgk_creditsnapshot" level="Global" />
+    <RolePrivilege name="prvAssigncgk_agentbudget" level="Global" />
+    <RolePrivilege name="prvAssigncgk_creditrequest" level="Global" />
+    <RolePrivilege name="prvCreatecgk_agentbudget" level="Global" />
+    <RolePrivilege name="prvCreatecgk_budgetowner" level="Global" />
+    <RolePrivilege name="prvCreatecgk_budgetpolicy" level="Global" />
+    <RolePrivilege name="prvCreatecgk_creditrequest" level="Global" />
+    <RolePrivilege name="prvCreatecgk_creditsnapshot" level="Global" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvDeletecgk_agentbudget" level="Global" />
+    <RolePrivilege name="prvDeletecgk_budgetowner" level="Global" />
+    <RolePrivilege name="prvDeletecgk_budgetpolicy" level="Global" />
+    <RolePrivilege name="prvDeletecgk_creditrequest" level="Global" />
+    <RolePrivilege name="prvDeletecgk_creditsnapshot" level="Global" />
+    <RolePrivilege name="prvReadAppModule" level="Global" />
+    <RolePrivilege name="prvReadcgk_agentbudget" level="Global" />
+    <RolePrivilege name="prvReadcgk_budgetowner" level="Global" />
+    <RolePrivilege name="prvReadcgk_budgetpolicy" level="Global" />
+    <RolePrivilege name="prvReadcgk_creditrequest" level="Global" />
+    <RolePrivilege name="prvReadcgk_creditsnapshot" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvReadUser" level="Global" />
+    <RolePrivilege name="prvSharecgk_agentbudget" level="Global" />
+    <RolePrivilege name="prvSharecgk_creditrequest" level="Global" />
+    <RolePrivilege name="prvWritecgk_agentbudget" level="Global" />
+    <RolePrivilege name="prvWritecgk_budgetowner" level="Global" />
+    <RolePrivilege name="prvWritecgk_budgetpolicy" level="Global" />
+    <RolePrivilege name="prvWritecgk_creditrequest" level="Global" />
+    <RolePrivilege name="prvWritecgk_creditsnapshot" level="Global" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

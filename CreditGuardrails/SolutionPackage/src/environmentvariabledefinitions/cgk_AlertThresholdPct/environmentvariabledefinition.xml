@@ -1,0 +1,11 @@
+<environmentvariabledefinition schemaname="cgk_AlertThresholdPct">
+  <defaultvalue>80</defaultvalue>
+  <displayname default="Alert Threshold Pct">
+    <label description="Alert Threshold Pct" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000001</type>
+</environmentvariabledefinition>

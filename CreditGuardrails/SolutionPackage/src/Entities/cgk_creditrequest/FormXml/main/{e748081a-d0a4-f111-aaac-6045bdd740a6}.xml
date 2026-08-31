@@ -1,0 +1,207 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{e748081a-d0a4-f111-aaac-6045bdd740a6}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="aa432a3e-99dd-4084-b86b-75e0ad4c4073" name="tab_general" expanded="true" visible="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="bc163693-56fc-4879-bece-b7a1ef212e94" name="section_general" showlabel="false" visible="true" columns="11">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="7881747a-826b-422e-af4c-73986df6bdd6" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Request Number" languagecode="1033" />
+                        </labels>
+                        <control id="15fdcaee-d300-4c0c-98a6-1b05cdc632be" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cgk_requestnumber" disabled="false" isrequired="true" />
+                      </cell>
+                      <cell id="b3834f60-b77b-4cff-9724-bf1645a2fda0" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Scope" languagecode="1033" />
+                        </labels>
+                        <control id="1c7af476-0e2a-49c8-8ed9-ab39906ae959" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cgk_scope" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="e57b0b72-0e70-421f-9a99-01f6dfb4c53c" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Current Limit" languagecode="1033" />
+                        </labels>
+                        <control id="4d68c7d3-0aea-4d19-96b7-9b7402c6d3b1" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="cgk_currentlimit" disabled="false" isrequired="false" />
+                      </cell>
+                      <cell id="f5876365-89ee-46fd-8617-f5701c4a700c" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Requested Increase" languagecode="1033" />
+                        </labels>
+                        <control id="6b751346-25b2-45b8-ae91-4405ebcae8f7" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="cgk_requestedincrease" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="7fdf7b08-5b7f-4ee6-a305-ef545c5cb566" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Justification" languagecode="1033" />
+                        </labels>
+                        <control id="09f4dec8-85ab-401c-b4a9-696fe965d246" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="cgk_justification" disabled="false" isrequired="true" />
+                      </cell>
+                      <cell id="d4df64f6-b6b0-42eb-98b2-fee34d26113e" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Business Impact" languagecode="1033" />
+                        </labels>
+                        <control id="e65158e0-97e3-4524-a164-6080e0913807" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cgk_businessimpact" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="5d7e139c-b417-44b8-b873-8ec419dbf0c6" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Duration" languagecode="1033" />
+                        </labels>
+                        <control id="edbaf58a-a476-4475-b90a-89fa01a726f4" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cgk_duration" disabled="false" isrequired="false" />
+                      </cell>
+                      <cell id="1244d636-6158-4ceb-91f0-ded2585c1244" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Tier" languagecode="1033" />
+                        </labels>
+                        <control id="c04c3daf-8175-42f6-8dd3-0b4a2dbba53e" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cgk_tier" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="85df7188-3d16-4b91-b2a6-a728870626b0" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Status" languagecode="1033" />
+                        </labels>
+                        <control id="cc0f47fb-7c22-4b89-b33c-01baaeaaeeca" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cgk_status" disabled="false" isrequired="false" />
+                      </cell>
+                      <cell id="76088cd9-f962-4f6c-84f5-73e4f4681097" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Decision Date" languagecode="1033" />
+                        </labels>
+                        <control id="01c91bd7-8195-4c6f-babf-80db37855435" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="cgk_decisiondate" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="723dd485-a8ee-4cb6-88ff-effa4581b690" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Decision Comment" languagecode="1033" />
+                        </labels>
+                        <control id="ae1082c9-1d54-48fe-98b6-f1c1195c0646" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="cgk_decisioncomment" disabled="false" isrequired="false" />
+                      </cell>
+                      <cell id="b7e3ed06-fcd0-47d8-8824-751e2faa4619" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Applied On" languagecode="1033" />
+                        </labels>
+                        <control id="da4a92f1-9657-4f18-ada7-03adf5ef94fe" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="cgk_appliedon" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="8d1c164b-e561-4790-bc5c-85c743b4da2e" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Applied By" languagecode="1033" />
+                        </labels>
+                        <control id="6c368183-bc9f-44f1-8b03-d3aee9966435" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cgk_appliedby" disabled="false" isrequired="false" />
+                      </cell>
+                      <cell id="0336183f-c027-4225-a5f7-60b1fa4e729b" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Application Method" languagecode="1033" />
+                        </labels>
+                        <control id="8b6cc2a1-fd63-4d81-be76-48cb6eb68b94" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cgk_applicationmethod" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="1e8cef78-3450-4264-953d-1c3e66dd2b32" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Expiry Date" languagecode="1033" />
+                        </labels>
+                        <control id="1e0c41d0-f35f-4765-a8ba-e41800f4d0a9" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="cgk_expirydate" disabled="false" isrequired="false" />
+                      </cell>
+                      <cell id="217f07c2-5c22-465f-a688-18fd92fb4ae5" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Agent Budget" languagecode="1033" />
+                        </labels>
+                        <control id="37dd9256-7b38-48e6-bfbd-03208e4300c0" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cgk_agentbudget" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="e1d032aa-95fb-434b-962a-907a276aee8a" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Requester" languagecode="1033" />
+                        </labels>
+                        <control id="e1f76f6e-d7f4-4e18-98f4-586e23098754" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cgk_requester" disabled="false" isrequired="false" />
+                      </cell>
+                      <cell id="7bc67140-410b-4b70-aba3-5238418cc253" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Approver" languagecode="1033" />
+                        </labels>
+                        <control id="759d294f-66fc-47d2-9626-4e184326933b" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cgk_approver" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{5e5ae63b-0699-4603-b305-befaf0a81b60}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{b99c2bf3-42e3-462d-a82b-7890f1854ca3}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{1b53918c-bb1c-42b9-b185-0090d3b396fa}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{045972dd-2ab0-42ed-895e-526755918e7e}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{4cef8e10-cccc-4615-9a2b-764f8a8c99cd}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{a0dd1aa2-d053-4f66-bad6-923a6ff5d058}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{0f72426e-f3e4-4c76-817e-db6801409e3a}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{83dc2248-d961-4160-a68a-bd47c64a5179}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Credit Request" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>
